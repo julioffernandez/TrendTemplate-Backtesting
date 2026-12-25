@@ -2,7 +2,7 @@
 
 Motor cuantitativo de backtesting en Python diseñado para evaluar estrategias sistemáticas de seguimiento de tendencia basadas en la metodología SEPA (Specific Entry Point Analysis) y el Trend Template de Mark Minervini sobre los componentes del índice Nasdaq-100.
 
-El sistema incorpora gestión de riesgo asimétrica, protección ante anuncios de resultados corporativos (Earnings), dimensionamiento dinámico de posición y simulación de remuneración de tesorería indexada a los tipos de interés de la Reserva Federal.
+El sistema incorpora gestión de riesgo asimétrica, dimensionamiento dinámico de posición y simulación de remuneración de tesorería indexada a los tipos de interés de la Reserva Federal.
 
 ## Características Principales
 
@@ -34,14 +34,14 @@ El sistema incorpora gestión de riesgo asimétrica, protección ante anuncios d
 
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/julioffernandez/TrendTemplate-Backtesting.git](https://github.com/julioffernandez/TrendTemplate-Backtesting.git)
-   cd minervini-backtest
+	git clone https://github.com/julioffernandez/TrendTemplate-Backtesting.git
+	cd TrendTemplate-Backtesting
    ```
 
 2. Instalar dependencias:
 ```
 python -m pip install pandas numpy yfinance matplotlib lxml
-´´´
+```
 Mediante VS Code tener las extensiones de Jupyter y Python instaladas
 
 3. Ejecutar el Jupyter Notebook en bloques de forma secuencial
@@ -52,7 +52,7 @@ Nota sobre el Comportamiento del Sistema: La fortaleza del algoritmo reside en l
 # Guía de Uso
 
 Ejecución básica desde Python o dentro de backtest_minervini.ipynb:
-
+```
 import pandas as pd
 import yfinance as yf
 from datos_filtrado import get_historical_data, get_earnings_calendar, calculate_trend_template
@@ -73,7 +73,7 @@ if isinstance(benchmark.columns, pd.MultiIndex):
 if "SMA_200" not in benchmark.columns:
     benchmark["SMA_200"] = benchmark["Close"].rolling(window=200).mean()
 
-earnings_cal, _ = get_earnings_calendar(list(raw_data.keys()))
+earnings_cal = {}  # reglas de earnings desactivadas, como en el TFM
 data_processed = calculate_trend_template(raw_data, benchmark)
 
 # 3. Inicializar y correr el motor
@@ -100,7 +100,7 @@ equity_df, trades_df = bt.run()
 metricas = calculate_metrics(equity_df, trades_df, benchmark)
 for k, v in metricas.items():
     print(f"{k}: {v}")
-
+```
 # Licencia
 
 Distribuido bajo la licencia MIT.
