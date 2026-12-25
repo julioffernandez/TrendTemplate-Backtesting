@@ -14,9 +14,6 @@ El sistema incorpora gestión de riesgo asimétrica, protección ante anuncios d
     *   Subida automática de protección a Breakeven Neto (incluyendo comisiones) al alcanzar +2R.
     *   Toma de beneficios parcial (50%) en +3R.
     *   Salida secuencial en trailing stop por pérdida de la media móvil (`SMA_25`) con confirmación de buffer.
-*   **Control de Eventos Corporativos (Earnings Protection):**
-    *   Veto temporal de nuevas compras antes de la publicación de resultados (`earnings_entry_buffer`).
-    *   Venta defensiva obligatoria previo al evento si la posición no ha acumulado un colchón mínimo de seguridad (`earnings_cushion_pct`).
 *   **Filtros Institucionales de Entrada:**
     *   Confirmación de rotura de resistencia con volumen institucional ($\ge 2.0 \times$ media de 50 sesiones).
     *   Filtro anti-chasing para descartar aperturas en gap excesivamente sobreextendidas.
@@ -37,7 +34,7 @@ El sistema incorpora gestión de riesgo asimétrica, protección ante anuncios d
 
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/tu-usuario/minervini-backtest.git](https://github.com/tu-usuario/minervini-backtest.git)
+   git clone [https://github.com/julioffernandez/TrendTemplate-Backtesting.git](https://github.com/julioffernandez/TrendTemplate-Backtesting.git)
    cd minervini-backtest
    ```
 
